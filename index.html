@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Abi, mi Amor 💖</title>
+    <style>
+        /* --- ESTILOS DE LA PORTADA (Centrado Total) --- */
+        body {
+            background-color: #ffd1dc; /* Rosa Pastel */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Ocupa todo el alto de la pantalla del celular */
+            margin: 0;
+            font-family: 'Georgia', serif; /* Una fuente más tierno/romántica */
+            color: #ff6b81; /* Un rojo/rosa más oscuro para contraste */
+            overflow: hidden; /* Evita scrolls extraños en móviles */
+        }
+        .contenedor {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px; /* Espacio uniforme entre elementos */
+            width: 85%; /* Ancho adaptable para celulares */
+            max-width: 400px;
+            text-align: center;
+        }
+        /* --- Título Flotante Derecho --- */
+        .texto-guia {
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        /* --- Tu Foto (Responsive) --- */
+        .contenedor-imagen {
+            width: 200px; /* Tamaño controlado para no tapar en móvil */
+            height: 200px;
+            border: 4px solid #fff;
+            border-radius: 50%; /* Foto redonda */
+            box-shadow: 0 5px 20px rgba(255, 77, 77, 0.3);
+            overflow: hidden;
+            background: #fff;
+            position: relative;
+        }
+        .contenedor-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ajusta la foto sin deformar */
+        }
+        /* --- El Botón Regalo Animado --- */
+        .regalo {
+            width: 90px;
+            height: 80px;
+            position: relative;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            -webkit-tap-highlight-color: transparent; /* Quita el cuadro gris de Android al tocar */
+        }
+        /* La Tapa del Regalo (Rojo Bonito) */
+        .tapa {
+            width: 100%;
+            height: 25px;
+            background-color: #ff4d4d;
+            border-radius: 5px 5px 0 0;
+            position: absolute;
+            top: 0;
+            z-index: 2;
+        }
+        /* La Caja del Regalo (Rojo Bonito) */
+        .caja {
+            width: 90%;
+            height: 60px;
+            background-color: #ff4d4d;
+            border-radius: 0 0 5px 5px;
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            z-index: 1;
+        }
+        /* La Cinta (Tono Rosa Claro) */
+        .cinta {
+            width: 18px;
+            height: 100%;
+            background-color: #ffcccc;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        /* --- Animaciones al Hover (PC) --- */
+        .regalo:hover .tapa { animation: abrirTapa 0.3s forwards; }
+        .regalo:hover .caja { animation: saltito 0.3s forwards; }
+        .regalo:active .tapa { animation: abrirTapa 0.3s forwards; } /* Active para tacto en móvil */
+
+        @keyframes abrirTapa { to { transform: rotate(-15deg); top: -8px; } }
+        @keyframes saltito { to { transform: scale(1.05); } }
+
+        /* --- Ajuste para móviles muy pequeños --- */
+        @media (max-width: 400px) {
+            .texto-guia { font-size: 1.3rem; }
+            .contenedor-imagen { width: 170px; height: 170px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="texto-guia">abre el regalo hermosa 😊</div>
+        
+        <div class="contenedor-imagen">
+            <img src="1.gif" alt="Foto de portada">
+        </div>
+
+        <a href="sorpresa.html" class="regalo">
+            <div class="tapa"></div>
+            <div class="caja"><div class="cinta"></div></div>
+        </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nuestra Película 🎬</title>
+    <style>
+        /* --- ESTILOS DEL ROLLO DE CINE (Responsive) --- */
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        
+        /* Contenedor Rollo de Película */
+        .rollo-cine {
+            background: #000;
+            padding: 30px 0; /* Espacio para que se vea el "rollo" arriba y abajo */
+            border-top: 12px dashed #fff; /* Marco discontínuo que simula el rollo */
+            border-bottom: 12px dashed #fff;
+            width: 100%; /* Ocupa todo el ancho en móvil */
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 0 50px rgba(255,255,255,0.1);
+        }
+
+        /* --- Tu Video (Responsive y Centrado) --- */
+        video {
+            width: 90%; /* Ocupa el 90% del ancho del rollo en móvil */
+            max-width: 600px; /* No crece demasiado en PC */
+            border: 1px solid #333;
+            box-shadow: 0 0 20px rgba(0,0,0,1);
+            border-radius: 2px;
+        }
+
+        /* --- Navegación --- */
+        .navegacion { margin-top: 40px; }
+        .btn-atras { background: #ff4757; color: white; padding: 12px 20px; text-decoration: none; border-radius: 25px; font-weight: bold; -webkit-tap-highlight-color: transparent; }
+    </style>
+</head>
+<body>
+
+    <div class="rollo-cine">
+        <video controls playsinline>
+            <source src="video.mp4" type="video/mp4">
+            Tu navegador no soporta videos.
+        </video>
+    </div>
+
+    <div class="navegacion">
+        <a href="sorpresa.html" class="btn-atras">Atrás a la carta</a>
+    </div>
+
+</body>
+</html>

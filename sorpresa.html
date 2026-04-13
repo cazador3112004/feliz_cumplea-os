@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¡Feliz Cumpleaños, Abi! 🎉</title>
+    <style>
+        /* --- ESTILOS DE LA CARTA (Responsive y Contraste) --- */
+        body {
+            /* --- FONDO GENERADO (Ustedes dos estrellados) --- */
+            background-image: url('fondo_pagina2.png'); /* Reemplaza por tu nombre real */
+            background-position: top center; /* Centra las figuras en la parte superior */
+            background-size: cover; /* Cubre toda la pantalla sin deformar */
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* El fondo no se mueve */
+            background-color: #1a1a1a;
+            
+            /* --- Estilos del contenedor principal --- */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Empieza desde arriba para dar aire a sus figuras */
+            padding-top: 50px; /* Espacio para que el título no tape sus caras */
+            color: white;
+            font-family: 'Georgia', serif; /* Una fuente más elegante */
+            overflow-x: hidden; /* Evita scroll horizontal */
+        }
+
+        /* --- Título (Llamativo pero adaptable) --- */
+        .mensaje-llamativo {
+            font-size: 2.5rem; /* Adaptado para móviles */
+            text-shadow: 0 0 20px #ff4757, 0 0 10px rgba(0,0,0,0.8);
+            margin: 20px 0;
+            text-align: center;
+            padding: 0 15px; /* Margen interno para que no toque bordes */
+        }
+
+        /* --- Carta (Transparente y legible) --- */
+        .carta-contenedor {
+            background: rgba(0, 0, 0, 0.7); /* Fondo oscuro transparente */
+            color: #f1f1f1;
+            padding: 25px;
+            border-radius: 15px;
+            width: 85%; /* Ocupa el 85% del ancho del celular */
+            max-width: 600px;
+            line-height: 1.7;
+            box-shadow: 0 0 30px rgba(255, 71, 87, 0.3);
+            margin-top: 30px; /* Espacio con el título */
+            backdrop-filter: blur(5px); /* Desenfoque detrás de la carta */
+        }
+
+        /* --- Botones --- */
+        .navegacion {
+            margin-top: 40px;
+            margin-bottom: 30px; /* Aire abajo en móviles */
+            display: flex;
+            gap: 15px;
+            width: 85%;
+            justify-content: center;
+        }
+        .btn {
+            padding: 12px 20px; /* Más grandes para tacto en móvil */
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            text-align: center;
+            flex: 1; /* Los botones se adaptan al ancho disponible */
+            max-width: 150px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-atras { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4); }
+        .btn-sig { background: #ff4757; color: white; }
+
+        /* --- Ajuste extra para móviles pequeños --- */
+        @media (max-width: 400px) {
+            .mensaje-llamativo { font-size: 2rem; }
+            .carta-contenedor { padding: 15px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="mensaje-llamativo">¡Feliz Cumpleaños Abi! 🥳</h1>
+
+    <div class="carta-contenedor">
+        <p>Feliz cumpleaños hermosa 🥳🥳</p><br>
+        <p>Hoy es un día muy especial😁 porque una de las personas más increíble 
+         de este mundo cumple años, la mujer más guapa inteligente y trabajadora que conozco😊</p><br>
+        <p>Hoy cumples 21 años ... ya hace un año y medio que nos conocemos, 
+        desde tu último cumpleaños han pasado muchas cosas, te mudaste, 
+        ahora vives en Caracas has pasado una gran cantidad de cosas estudias trabajas 
+        pero lo más importante es que sigues aquí, luchando por lo que quieres 
+        y persiguiendo tus sueños eres una persona increíble y una de las más fuertes que conozco</p><br>
+        <p>Cómo dije antes has pasado por muchos cambios últimamente 
+        pero aunque si te han afectado te has mantenido firme y 
+        sigues siendo aquella muchacha alegre y hermosa que se robó mi corazón 
+        con su sonrisa, su mirada y su forma de ser , cómo dije antes 
+        para mí eres una persona increíble que nunca ha dejado de esforzarse 
+        por lo que quiere y eso me encanta 🥰eres única y no olvides que 
+        pase lo que pase en mi siempre tendrás una persona que te adora con tengo el corazón ❤️</p><br>
+        <p>Bienvenida y felicidades por tus 21 años , espero que lo paces muy bien 
+            y aunque de nuevo no pueda estar hay y eso me rompa el corazón 💔 
+            quiero que sepas que desde aquí te mando mis mejores deseos ☺️ 
+            siempre podrás contar con migo</p><br>
+        <p>TE AMO ❤️</p><br>
+        <p>Firma: tu enamorado y futura mente algo más 😉</p>
+    </div>
+
+    <div class="navegacion">
+        <a href="index.html" class="btn btn-atras">Atrás</a>
+        <a href="cine.html" class="btn btn-sig">Siguiente</a>
+    </div>
+
+   <audio id="audioFuegos">
+    <source src="fuegos.mp3" type="audio/mpeg">
+</audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        const dispararFuegos = () => {
+            const duration = 15 * 1000; // 15 segundos de ráfagas intensas
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0, colors: ['#ff4757', '#ffd1dc', '#74b9ff'] };
+
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) { return clearInterval(interval); }
+                const particleCount = 50 * (timeLeft / duration);
+                
+                // Disparo desde dos puntos distintos para simular explosiones
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } 
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } 
+                }));
+            }, 250);
+        };
+
+window.onload = () => {
+    dispararFuegos(); // Esto lanza los efectos visuales
+    
+    const audio = document.getElementById('audioFuegos');
+    if (audio) {
+        audio.volume = 0.5;
+        audio.play();
+
+        // --- EL TRUCO PARA LOS 5 SEGUNDOS ---
+        setTimeout(() => {
+            // Hacemos un "fade out" suave o lo pausamos de golpe
+            audio.pause(); 
+            audio.currentTime = 0; // Reinicia el audio para la próxima vez
+        }, 15000); // 5000 milisegundos = 5 segundos
+    }
+};
+    </script>
+</body>
+</html>
